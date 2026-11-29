@@ -1,0 +1,52 @@
+{
+  "_comment": "E5 of sano_project: does the width gap of Theorem 4.8(A) appear in trained models, and does a coordinate-augmented FNO match the adaptive term (Theorem 4.8(B))? 1D transport family of the paper's construction: output u_s = z_eps(. + s) (narrow bump of half-width eps centred at 0.5 - s), input a_s = wide Gaussian at the same centre; u_s = z o Psi_s with the certified cutoff warp Psi_s = x + s chi(x). Every setting lives here; *_smoke blocks override when SANO_SMOKE=1. Frozen after the first full run: copy the folder to change anything.",
+  "results_dir": "results",
+  "results_dir_smoke": "results_smoke",
+  "data": {
+    "_comment": "Cell-centred grid of N points on (0,1). s ~ Uniform[-s_max, s_max], drawn once per split with fixed seeds; the same data for every model and model seed. Profile z(t) = exp(1 - 1/(1 - t^2)) for |t|<1 (max 1), t = (x - c)/eps; input a(x) = exp(-((x - c)/a_width)^2), c = 0.5 - s.",
+    "N": 512,
+    "eps_list": [0.04, 0.02, 0.01],
+    "s_max": 0.12,
+    "a_width": 0.08,
+    "n_train": 1024,
+    "n_test": 256,
+    "seed_train": 5001,
+    "seed_test": 5003
+  },
+  "data_smoke": {"N": 64, "eps_list": [0.04], "n_train": 32, "n_test": 16},
+  "warp": {
+    "_comment": "Certified cutoff warp for sano_r1: Psi_eta(x) = x + eta*chi(x), chi = 1 on [c_lo, c_hi], C^1 smoothstep ramps on [r_lo, c_lo] and [c_hi, r_hi], 0 outside. |eta| <= kappa / max|chi'| enforced by eta = eta_max * tanh(.), so |Psi' - 1| <= kappa < 1 (the paper's certificate, Section 3.2).",
+    "kappa": 0.85, "r_lo": 0.02, "c_lo": 0.33, "c_hi": 0.67, "r_hi": 0.98
+  },
+  "models": {
+    "_comment": "pca_net: PCA basis (mean + r components) of the training outputs, MLP from a (N values) to r coefficients [linear reconstruction]. deeponet: branch MLP(a) -> r, trunk MLP(x) -> r, plus bias [linear reconstruction, learned basis]. sano_r1: rank-1 adaptive term of the paper, c(a) * phi(Psi_eta(a)(x)), learned mode phi stored on a 1024-point grid (linear interpolation), encoder MLP(a) -> (c, eta) [nonlinear, certified warp]. fno_coord / fno_nocoord: 1D FNO, lifting from (a(x), x) or a(x) only, GELU, zero padding for the non-periodic domain [nonlinear].",
+    "ranks": [4, 8, 16, 32, 64],
+    "mlp_hidden": 256,
+    "trunk_hidden": 128,
+    "mode_grid": 1024,
+    "fno_width": 32,
+    "fno_modes": 16,
+    "fno_layers": 4,
+    "fno_pad": 64
+  },
+  "models_smoke": {"ranks": [4], "mlp_hidden": 16, "trunk_hidden": 16, "mode_grid": 64, "fno_width": 8, "fno_modes": 4, "fno_layers": 2, "fno_pad": 8},
+  "training": {
+    "_comment": "Adam, cosine schedule to 0, mean relative L2 loss, final-epoch model evaluated once on the test set (no model selection on test data). Model seed controls initialisation and batch order.",
+    "epochs": 1500, "batch": 64, "lr": 0.001, "seeds": [0, 1, 2, 3, 4]
+  },
+  "training_smoke": {"epochs": 2, "batch": 16, "seeds": [0]},
+  "criteria": {
+    "_comment": "Pre-registered 2026-11-21, before any full run. Error = mean over test samples of ||u - u_hat|| / ||u|| (discrete L2), per job; B vs A compared over the 5 seeds, paired by seed index. BEAT rule (as E1-E4, with a larger size bar because the theorem predicts a large effect): B beats A if (mean_A - mean_B)/mean_A >= H_min_rel_improvement AND mean_A - mean_B >= H_min_gap_in_diff_std x sd(paired differences); REFUTED if mean_B >= mean_A; otherwise INCONCLUSIVE. 'Best linear decoder' = the (model, r) among pca_net and deeponet with r <= 32 with the lowest mean error at that eps (chosen on test means, which favours the baseline).",
+    "D1_design_check": "Deterministic, no training: the PCA floor (train-PCA basis with r = 16 components, applied to the test outputs) at eps = 0.01 must be >= D1_min_pca_floor; otherwise the family does not exhibit a width gap at these sizes and E5 is uninformative.",
+    "D1_min_pca_floor": 0.3,
+    "H_A_primary": "sano_r1 beats the best linear decoder at eps = 0.01 (Theorem 4.8(A)).",
+    "H_A_secondary": "the same at eps = 0.02 and eps = 0.04.",
+    "H_B_secondary": "fno_coord beats the best linear decoder at eps = 0.01 (Theorem 4.8(B): nonlinear reconstruction escapes the width bound).",
+    "exploratory": "fno_coord vs sano_r1 (does training find the emulation?), fno_coord vs fno_nocoord (role of the coordinate channel), error vs eps for each model, learned eta vs true s for sano_r1. Descriptive only; no thresholds.",
+    "H_min_rel_improvement": 0.5,
+    "H_min_gap_in_diff_std": 2.0,
+    "H_max_linear_rank": 32,
+    "_rank_comment": "r = 64 decoders are trained and reported descriptively (how many dimensions a linear decoder needs), but the pre-registered comparison is at fixed reconstruction dimension r <= H_max_linear_rank, which is what Theorem 4.8(A) is about."
+  },
+  "criteria_smoke": {"_comment": "Smoke only: verdict code runs on the tiny arms (eps = 0.04 stands in for 0.01)."}
+}

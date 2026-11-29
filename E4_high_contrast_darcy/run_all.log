@@ -1,0 +1,280 @@
+[03:01:26] E4 start: PY=/opt/conda/bin/python PAR=8
+[env] torch 2.6.0+cu126 cuda True NVIDIA H200
+[data] checking cache
+[data] train (1024, 1, 33, 33), val (128, 1, 33, 33), test (64, 1, 33, 33)
+[jobs] 65 jobs, 0 already finished
+[start] fno_bc_n128_lr0.001_seed0
+[start] sano_f8_no_warp_n128_lr0.001_seed0
+[start] sano_f8_n128_lr0.001_seed0
+[start] fno_bc_n128_lr0.001_seed1
+[start] sano_f8_no_warp_n128_lr0.001_seed1
+[start] sano_f8_n128_lr0.001_seed1
+[start] fno_bc_n128_lr0.001_seed2
+[start] sano_f8_no_warp_n128_lr0.001_seed2
+[heartbeat 03:02:34] 17 python jobs running, 0/65 done; newest result: none; last log line: {"job": "fno_bc_n128_lr0.001_seed2", "epoch": 45, "train_rel_l2": 0.07648999243974686, "val_rel_l2": 0.0976880
+[heartbeat 03:03:34] 17 python jobs running, 0/65 done; newest result: none; last log line: {"job": "fno_bc_n128_lr0.001_seed2", "epoch": 95, "train_rel_l2": 0.04444728698581457, "val_rel_l2": 0.0909097
+[done ] fno_bc_n128_lr0.001_seed1
+[start] sano_f8_n128_lr0.001_seed2
+[heartbeat 03:04:34] 17 python jobs running, 2/65 done; newest result: results/fno_bc_n128_lr0.001_seed0.json; last log line: [done] fno_bc_n128_lr0.001_seed0.json: test rel L2 8.4534e-02 (174s)
+[done ] fno_bc_n128_lr0.001_seed0
+[start] fno_bc_n128_lr0.001_seed3
+[done ] fno_bc_n128_lr0.001_seed2
+[start] sano_f8_no_warp_n128_lr0.001_seed3
+[done ] sano_f8_no_warp_n128_lr0.001_seed0
+[start] sano_f8_n128_lr0.001_seed3
+[done ] sano_f8_n128_lr0.001_seed1
+[start] fno_bc_n128_lr0.001_seed4
+[done ] sano_f8_n128_lr0.001_seed0
+[start] sano_f8_no_warp_n128_lr0.001_seed4
+[done ] sano_f8_no_warp_n128_lr0.001_seed1
+[start] sano_f8_n128_lr0.001_seed4
+[done ] sano_f8_no_warp_n128_lr0.001_seed2
+[start] fno_bc_n512_lr0.001_seed0
+[heartbeat 03:05:34] 17 python jobs running, 8/65 done; newest result: results/sano_f8_no_warp_n128_lr0.001_seed2.json; last log line: {"job": "fno_bc_n128_lr0.001_seed4", "epoch": 40, "train_rel_l2": 0.08234708290547132, "val_rel_l2": 0.1093480
+[heartbeat 03:06:35] 17 python jobs running, 8/65 done; newest result: results/sano_f8_no_warp_n128_lr0.001_seed2.json; last log line: {"job": "fno_bc_n128_lr0.001_seed3", "epoch": 100, "train_rel_l2": 0.04268115293234587, "val_rel_l2": 0.087443
+[done ] sano_f8_n128_lr0.001_seed2
+[start] sano_f8_no_warp_n512_lr0.001_seed0
+[done ] fno_bc_n128_lr0.001_seed3
+[start] sano_f8_n512_lr0.001_seed0
+[heartbeat 03:07:35] 17 python jobs running, 10/65 done; newest result: results/fno_bc_n128_lr0.001_seed3.json; last log line: {"job": "sano_f8_no_warp_n128_lr0.001_seed3", "epoch": 145, "train_rel_l2": 0.034976841416209936, "val_rel_l2"
+[done ] sano_f8_no_warp_n128_lr0.001_seed3
+[start] fno_bc_n512_lr0.001_seed1
+[done ] fno_bc_n128_lr0.001_seed4
+[start] sano_f8_no_warp_n512_lr0.001_seed1
+[done ] sano_f8_no_warp_n128_lr0.001_seed4
+[start] sano_f8_n512_lr0.001_seed1
+[done ] sano_f8_n128_lr0.001_seed3
+[start] fno_bc_n512_lr0.001_seed2
+[done ] sano_f8_n128_lr0.001_seed4
+[start] sano_f8_no_warp_n512_lr0.001_seed2
+[heartbeat 03:08:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:08:34] e4_run.py alive, elapsed 60s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 13/150
+[heartbeat 03:09:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:09:34] e4_run.py alive, elapsed 120s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 25/150
+[heartbeat 03:10:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:10:34] e4_run.py alive, elapsed 180s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 37/150
+[heartbeat 03:11:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: {"job": "fno_bc_n512_lr0.001_seed2", "epoch": 45, "train_rel_l2": 0.047688792110420763, "val_rel_l2": 0.063373
+[heartbeat 03:12:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:12:34] e4_run.py alive, elapsed 300s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 61/150
+[heartbeat 03:13:35] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:13:34] e4_run.py alive, elapsed 360s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 72/150
+[heartbeat 03:14:36] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:14:34] e4_run.py alive, elapsed 420s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 85/150
+[heartbeat 03:15:36] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: {"job": "fno_bc_n512_lr0.001_seed0", "epoch": 135, "train_rel_l2": 0.023080587445292622, "val_rel_l2": 0.03951
+[heartbeat 03:16:36] 17 python jobs running, 15/65 done; newest result: results/sano_f8_n128_lr0.001_seed4.json; last log line: [heartbeat 03:16:34] e4_run.py alive, elapsed 540s, now: sano_f8_no_warp_n512_lr0.001_seed0 epoch 110/150
+[done ] fno_bc_n512_lr0.001_seed0
+[start] sano_f8_n512_lr0.001_seed2
+[heartbeat 03:17:36] 17 python jobs running, 16/65 done; newest result: results/fno_bc_n512_lr0.001_seed0.json; last log line: {"job": "sano_f8_n512_lr0.001_seed2", "epoch": 10, "train_rel_l2": 0.08617922151461244, "val_rel_l2": 0.074978
+[heartbeat 03:18:36] 17 python jobs running, 16/65 done; newest result: results/fno_bc_n512_lr0.001_seed0.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.001_seed0", "epoch": 135, "train_rel_l2": 0.02169448253698647, "val_rel_l2":
+[heartbeat 03:19:36] 17 python jobs running, 16/65 done; newest result: results/fno_bc_n512_lr0.001_seed0.json; last log line: {"job": "sano_f8_n512_lr0.001_seed2", "epoch": 35, "train_rel_l2": 0.05000721663236618, "val_rel_l2": 0.048312
+[done ] sano_f8_no_warp_n512_lr0.001_seed0
+[start] fno_bc_n512_lr0.001_seed3
+[done ] sano_f8_n512_lr0.001_seed0
+[start] sano_f8_no_warp_n512_lr0.001_seed3
+[done ] fno_bc_n512_lr0.001_seed1
+[start] sano_f8_n512_lr0.001_seed3
+[done ] fno_bc_n512_lr0.001_seed2
+[start] fno_bc_n512_lr0.001_seed4
+[done ] sano_f8_no_warp_n512_lr0.001_seed1
+[start] sano_f8_no_warp_n512_lr0.001_seed4
+[done ] sano_f8_n512_lr0.001_seed1
+[start] sano_f8_n512_lr0.001_seed4
+[done ] sano_f8_no_warp_n512_lr0.001_seed2
+[start] fno_bc_n512_lr0.0005_seed0
+[heartbeat 03:20:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: [start] fno_bc_n512_lr0.0005_seed0: 440560 params, 512 train samples, device cuda
+[heartbeat 03:21:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.001_seed3", "epoch": 20, "train_rel_l2": 0.06529356597457081, "val_rel_l2": 
+[heartbeat 03:22:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_n512_lr0.001_seed2", "epoch": 70, "train_rel_l2": 0.03188540891278535, "val_rel_l2": 0.042795
+[heartbeat 03:23:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed0", "epoch": 45, "train_rel_l2": 0.055180051480419934, "val_rel_l2": 0.06390
+[heartbeat 03:24:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.001_seed3", "epoch": 55, "train_rel_l2": 0.04208037327043712, "val_rel_l2": 
+[heartbeat 03:25:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "fno_bc_n512_lr0.001_seed4", "epoch": 65, "train_rel_l2": 0.04085281572770327, "val_rel_l2": 0.0529261
+[heartbeat 03:26:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_n512_lr0.001_seed3", "epoch": 75, "train_rel_l2": 0.034740101429633796, "val_rel_l2": 0.04377
+[heartbeat 03:27:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed0", "epoch": 90, "train_rel_l2": 0.039069637190550566, "val_rel_l2": 0.04957
+[heartbeat 03:28:37] 17 python jobs running, 23/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed2.json; last log line: {"job": "fno_bc_n512_lr0.001_seed3", "epoch": 100, "train_rel_l2": 0.026758152060210705, "val_rel_l2": 0.03983
+[done ] sano_f8_n512_lr0.001_seed2
+[start] sano_f8_no_warp_n512_lr0.0005_seed0
+[heartbeat 03:29:38] 17 python jobs running, 24/65 done; newest result: results/sano_f8_n512_lr0.001_seed2.json; last log line: 
+[heartbeat 03:30:38] 17 python jobs running, 24/65 done; newest result: results/sano_f8_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_n512_lr0.001_seed4", "epoch": 125, "train_rel_l2": 0.025587272422853857, "val_rel_l2": 0.0382
+[heartbeat 03:31:38] 17 python jobs running, 24/65 done; newest result: results/sano_f8_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.001_seed3", "epoch": 135, "train_rel_l2": 0.026110588980372995, "val_rel_l2"
+[heartbeat 03:32:38] 17 python jobs running, 24/65 done; newest result: results/sano_f8_n512_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.001_seed4", "epoch": 140, "train_rel_l2": 0.025285636191256344, "val_rel_l2"
+[done ] sano_f8_n512_lr0.001_seed4
+[start] fno_bc_n512_lr0.002_seed0
+[done ] sano_f8_no_warp_n512_lr0.001_seed3
+[start] sano_f8_no_warp_n512_lr0.002_seed0
+[done ] fno_bc_n512_lr0.001_seed3
+[start] fno_bc_n512_lr0.0005_seed1
+[done ] fno_bc_n512_lr0.0005_seed0
+[start] sano_f8_no_warp_n512_lr0.0005_seed1
+[done ] sano_f8_n512_lr0.001_seed3
+[start] fno_bc_n512_lr0.002_seed1
+[done ] fno_bc_n512_lr0.001_seed4
+[start] sano_f8_no_warp_n512_lr0.002_seed1
+[done ] sano_f8_no_warp_n512_lr0.001_seed4
+[start] fno_bc_n512_lr0.0005_seed2
+[heartbeat 03:33:38] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: [start] fno_bc_n512_lr0.0005_seed2: 440560 params, 512 train samples, device cuda
+[heartbeat 03:34:38] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: {"job": "fno_bc_n512_lr0.002_seed0", "epoch": 20, "train_rel_l2": 0.08711095526814461, "val_rel_l2": 0.0697926
+[heartbeat 03:35:38] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.0005_seed0", "epoch": 70, "train_rel_l2": 0.03547469980549067, "val_rel_l2":
+[heartbeat 03:36:38] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.0005_seed1", "epoch": 40, "train_rel_l2": 0.06245519267395139, "val_rel_l2":
+[heartbeat 03:37:38] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: [heartbeat 03:37:38] e4_run.py alive, elapsed 480s, now: sano_f8_no_warp_n512_lr0.0005_seed0 epoch 94/150
+[heartbeat 03:38:39] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed1", "epoch": 65, "train_rel_l2": 0.04932261968497187, "val_rel_l2": 0.057794
+[heartbeat 03:39:39] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: {"job": "fno_bc_n512_lr0.002_seed1", "epoch": 75, "train_rel_l2": 0.03211826435290277, "val_rel_l2": 0.0466342
+[heartbeat 03:40:39] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: [heartbeat 03:40:38] e4_run.py alive, elapsed 660s, now: sano_f8_no_warp_n512_lr0.0005_seed0 epoch 128/150
+[heartbeat 03:41:39] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: [heartbeat 03:41:38] e4_run.py alive, elapsed 720s, now: sano_f8_no_warp_n512_lr0.0005_seed0 epoch 139/150
+[heartbeat 03:42:39] 17 python jobs running, 31/65 done; newest result: results/sano_f8_no_warp_n512_lr0.001_seed4.json; last log line: [heartbeat 03:42:38] e4_run.py alive, elapsed 780s, now: sano_f8_no_warp_n512_lr0.0005_seed0 epoch 148/150
+[done ] sano_f8_no_warp_n512_lr0.0005_seed0
+[start] sano_f8_no_warp_n512_lr0.0005_seed2
+[heartbeat 03:43:39] 17 python jobs running, 32/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed0.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.002_seed1", "epoch": 115, "train_rel_l2": 0.024443673028144985, "val_rel_l2"
+[heartbeat 03:44:39] 17 python jobs running, 32/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed0.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.002_seed0", "epoch": 130, "train_rel_l2": 0.015642218000721186, "val_rel_l2"
+[heartbeat 03:45:39] 17 python jobs running, 32/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed0.json; last log line: [heartbeat 03:45:31] e4_run.py alive, elapsed 720s, now: fno_bc_n512_lr0.0005_seed2 epoch 132/150
+[heartbeat 03:46:40] 17 python jobs running, 32/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed0.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed1", "epoch": 145, "train_rel_l2": 0.033650118741206825, "val_rel_l2": 0.0482
+[done ] sano_f8_no_warp_n512_lr0.002_seed0
+[start] fno_bc_n512_lr0.002_seed2
+[done ] fno_bc_n512_lr0.002_seed0
+[start] sano_f8_no_warp_n512_lr0.002_seed2
+[done ] fno_bc_n512_lr0.0005_seed1
+[start] fno_bc_n512_lr0.0005_seed3
+[done ] sano_f8_no_warp_n512_lr0.0005_seed1
+[start] sano_f8_no_warp_n512_lr0.0005_seed3
+[done ] sano_f8_no_warp_n512_lr0.002_seed1
+[start] fno_bc_n512_lr0.002_seed3
+[done ] fno_bc_n512_lr0.0005_seed2
+[start] sano_f8_no_warp_n512_lr0.002_seed3
+[heartbeat 03:47:40] 17 python jobs running, 38/65 done; newest result: results/fno_bc_n512_lr0.0005_seed2.json; last log line: {"job": "fno_bc_n512_lr0.002_seed2", "epoch": 10, "train_rel_l2": 0.09382399986498058, "val_rel_l2": 0.1072605
+[done ] fno_bc_n512_lr0.002_seed1
+[start] fno_bc_n512_lr0.0005_seed4
+[heartbeat 03:48:40] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed4", "epoch": 10, "train_rel_l2": 0.10492529533803463, "val_rel_l2": 0.101896
+[heartbeat 03:49:40] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:49:38] e4_run.py alive, elapsed 120s, now: fno_bc_n512_lr0.002_seed3 epoch 20/150
+[heartbeat 03:50:40] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.0005_seed3", "epoch": 25, "train_rel_l2": 0.07312006724532694, "val_rel_l2":
+[heartbeat 03:51:40] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:51:38] e4_run.py alive, elapsed 240s, now: fno_bc_n512_lr0.002_seed3 epoch 32/150
+[heartbeat 03:52:40] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "fno_bc_n512_lr0.002_seed3", "epoch": 40, "train_rel_l2": 0.0720582795329392, "val_rel_l2": 0.05938620
+[heartbeat 03:53:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:53:38] e4_run.py alive, elapsed 360s, now: fno_bc_n512_lr0.002_seed3 epoch 49/150
+[heartbeat 03:54:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:54:38] e4_run.py alive, elapsed 420s, now: fno_bc_n512_lr0.002_seed3 epoch 57/150
+[heartbeat 03:55:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:55:38] e4_run.py alive, elapsed 480s, now: fno_bc_n512_lr0.002_seed3 epoch 65/150
+[heartbeat 03:56:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "fno_bc_n512_lr0.002_seed3", "epoch": 70, "train_rel_l2": 0.03194740682374686, "val_rel_l2": 0.0425143
+[heartbeat 03:57:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 03:57:38] e4_run.py alive, elapsed 600s, now: fno_bc_n512_lr0.002_seed3 epoch 77/150
+[heartbeat 03:58:41] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "fno_bc_n512_lr0.002_seed2", "epoch": 90, "train_rel_l2": 0.029722920211497694, "val_rel_l2": 0.041535
+[heartbeat 03:59:42] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "fno_bc_n512_lr0.0005_seed3", "epoch": 95, "train_rel_l2": 0.037320715840905905, "val_rel_l2": 0.04839
+[heartbeat 04:00:42] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.002_seed2", "epoch": 100, "train_rel_l2": 0.01859320205403492, "val_rel_l2":
+[heartbeat 04:01:42] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: {"job": "sano_f8_no_warp_n512_lr0.0005_seed3", "epoch": 105, "train_rel_l2": 0.036785158910788596, "val_rel_l2
+[heartbeat 04:02:42] 17 python jobs running, 39/65 done; newest result: results/fno_bc_n512_lr0.002_seed1.json; last log line: [heartbeat 04:02:38] e4_run.py alive, elapsed 900s, now: fno_bc_n512_lr0.002_seed3 epoch 113/150
+[done ] sano_f8_no_warp_n512_lr0.0005_seed2
+[start] sano_f8_no_warp_n512_lr0.0005_seed4
+[heartbeat 04:03:42] 17 python jobs running, 40/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed2.json; last log line: [heartbeat 04:03:38] e4_run.py alive, elapsed 960s, now: fno_bc_n512_lr0.002_seed3 epoch 121/150
+[heartbeat 04:04:42] 17 python jobs running, 40/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed2.json; last log line: [start] sano_f8_no_warp_n512_lr0.0005_seed4: 427381 params, 512 train samples, device cuda
+[heartbeat 04:05:42] 17 python jobs running, 40/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed2.json; last log line: [heartbeat 04:05:38] e4_run.py alive, elapsed 1080s, now: fno_bc_n512_lr0.002_seed3 epoch 139/150
+[done ] fno_bc_n512_lr0.002_seed2
+[start] fno_bc_n512_lr0.002_seed4
+[done ] fno_bc_n512_lr0.0005_seed3
+[start] sano_f8_no_warp_n512_lr0.002_seed4
+[done ] sano_f8_no_warp_n512_lr0.002_seed2
+[start] fno_bc_n1024_lr0.001_seed0
+[done ] sano_f8_no_warp_n512_lr0.0005_seed3
+[start] sano_f8_no_warp_n1024_lr0.001_seed0
+[done ] fno_bc_n512_lr0.002_seed3
+[start] sano_f8_n1024_lr0.001_seed0
+[done ] fno_bc_n512_lr0.0005_seed4
+[start] fno_bc_n1024_lr0.001_seed1
+[heartbeat 04:06:43] 17 python jobs running, 46/65 done; newest result: results/fno_bc_n512_lr0.0005_seed4.json; last log line: 
+[done ] sano_f8_no_warp_n512_lr0.002_seed3
+[start] sano_f8_no_warp_n1024_lr0.001_seed1
+[heartbeat 04:07:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:07:42] e4_run.py alive, elapsed 60s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 6/150
+[heartbeat 04:08:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:08:42] e4_run.py alive, elapsed 120s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 11/150
+[heartbeat 04:09:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:09:42] e4_run.py alive, elapsed 180s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 17/150
+[heartbeat 04:10:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:10:42] e4_run.py alive, elapsed 240s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 23/150
+[heartbeat 04:11:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: {"job": "fno_bc_n512_lr0.002_seed4", "epoch": 65, "train_rel_l2": 0.03409491229103878, "val_rel_l2": 0.0465419
+[heartbeat 04:12:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:12:42] e4_run.py alive, elapsed 360s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 34/150
+[heartbeat 04:13:43] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:13:42] e4_run.py alive, elapsed 420s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 40/150
+[heartbeat 04:14:44] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:14:42] e4_run.py alive, elapsed 480s, now: sano_f8_no_warp_n1024_lr0.001_seed0 epoch 46/150
+[heartbeat 04:15:44] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:15:44] e4_run.py alive, elapsed 540s, now: sano_f8_n1024_lr0.001_seed0 epoch 53/150
+[heartbeat 04:16:44] 17 python jobs running, 47/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed3.json; last log line: [heartbeat 04:16:44] e4_run.py alive, elapsed 600s, now: sano_f8_n1024_lr0.001_seed0 epoch 59/150
+[done ] sano_f8_no_warp_n512_lr0.0005_seed4
+[start] sano_f8_n1024_lr0.001_seed1
+[heartbeat 04:17:44] 17 python jobs running, 48/65 done; newest result: results/sano_f8_no_warp_n512_lr0.0005_seed4.json; last log line: [heartbeat 04:17:44] e4_run.py alive, elapsed 660s, now: sano_f8_n1024_lr0.001_seed0 epoch 65/150
+[done ] fno_bc_n512_lr0.002_seed4
+[start] fno_bc_n1024_lr0.001_seed2
+[heartbeat 04:18:44] 17 python jobs running, 49/65 done; newest result: results/fno_bc_n512_lr0.002_seed4.json; last log line: [heartbeat 04:18:44] e4_run.py alive, elapsed 720s, now: sano_f8_n1024_lr0.001_seed0 epoch 72/150
+[done ] sano_f8_no_warp_n512_lr0.002_seed4
+[start] sano_f8_no_warp_n1024_lr0.001_seed2
+[heartbeat 04:19:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:19:44] e4_run.py alive, elapsed 780s, now: sano_f8_n1024_lr0.001_seed0 epoch 78/150
+[heartbeat 04:20:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:20:44] e4_run.py alive, elapsed 840s, now: sano_f8_n1024_lr0.001_seed0 epoch 85/150
+[heartbeat 04:21:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:21:44] e4_run.py alive, elapsed 900s, now: sano_f8_n1024_lr0.001_seed0 epoch 92/150
+[heartbeat 04:22:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:22:44] e4_run.py alive, elapsed 960s, now: sano_f8_n1024_lr0.001_seed0 epoch 99/150
+[heartbeat 04:23:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:23:44] e4_run.py alive, elapsed 1020s, now: sano_f8_n1024_lr0.001_seed0 epoch 106/150
+[heartbeat 04:24:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:24:44] e4_run.py alive, elapsed 1080s, now: sano_f8_n1024_lr0.001_seed0 epoch 113/150
+[heartbeat 04:25:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:25:44] e4_run.py alive, elapsed 1140s, now: sano_f8_n1024_lr0.001_seed0 epoch 120/150
+[heartbeat 04:26:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:26:44] e4_run.py alive, elapsed 1200s, now: sano_f8_n1024_lr0.001_seed0 epoch 127/150
+[heartbeat 04:27:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:27:44] e4_run.py alive, elapsed 1260s, now: sano_f8_n1024_lr0.001_seed0 epoch 134/150
+[heartbeat 04:28:45] 17 python jobs running, 50/65 done; newest result: results/sano_f8_no_warp_n512_lr0.002_seed4.json; last log line: [heartbeat 04:28:44] e4_run.py alive, elapsed 1320s, now: sano_f8_n1024_lr0.001_seed0 epoch 142/150
+[done ] fno_bc_n1024_lr0.001_seed1
+[start] sano_f8_n1024_lr0.001_seed2
+[done ] fno_bc_n1024_lr0.001_seed0
+[start] fno_bc_n1024_lr0.001_seed3
+[heartbeat 04:29:45] 17 python jobs running, 52/65 done; newest result: results/fno_bc_n1024_lr0.001_seed0.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed3", "epoch": 5, "train_rel_l2": 0.11605152662377805, "val_rel_l2": 0.1004136
+[done ] sano_f8_no_warp_n1024_lr0.001_seed0
+[start] sano_f8_no_warp_n1024_lr0.001_seed3
+[done ] sano_f8_no_warp_n1024_lr0.001_seed1
+[start] sano_f8_n1024_lr0.001_seed3
+[done ] sano_f8_n1024_lr0.001_seed0
+[start] fno_bc_n1024_lr0.001_seed4
+[heartbeat 04:30:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed2", "epoch": 85, "train_rel_l2": 0.023389658017549664, "val_rel_l2"
+[heartbeat 04:31:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed2", "epoch": 100, "train_rel_l2": 0.024764391564531252, "val_rel_l2": 0.0317
+[heartbeat 04:32:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed1", "epoch": 110, "train_rel_l2": 0.02424703777069226, "val_rel_l2": 0.0322
+[heartbeat 04:33:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed2", "epoch": 115, "train_rel_l2": 0.021567380521446466, "val_rel_l2": 0.0276
+[heartbeat 04:34:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed1", "epoch": 125, "train_rel_l2": 0.023104120598873124, "val_rel_l2": 0.031
+[heartbeat 04:35:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed2", "epoch": 50, "train_rel_l2": 0.03498645222862251, "val_rel_l2": 0.03602
+[heartbeat 04:36:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed1", "epoch": 140, "train_rel_l2": 0.022373622079612687, "val_rel_l2": 0.031
+[heartbeat 04:37:46] 17 python jobs running, 55/65 done; newest result: results/sano_f8_n1024_lr0.001_seed0.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed3", "epoch": 60, "train_rel_l2": 0.035952207865193486, "val_rel_l2"
+[done ] sano_f8_n1024_lr0.001_seed1
+[start] sano_f8_no_warp_n1024_lr0.001_seed4
+[done ] fno_bc_n1024_lr0.001_seed2
+[start] sano_f8_n1024_lr0.001_seed4
+[heartbeat 04:38:47] 17 python jobs running, 57/65 done; newest result: results/fno_bc_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed2", "epoch": 145, "train_rel_l2": 0.018251946807140484, "val_rel_l2
+[done ] sano_f8_no_warp_n1024_lr0.001_seed2
+[heartbeat 04:39:47] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed2", "epoch": 80, "train_rel_l2": 0.02361499104881659, "val_rel_l2": 0.03280
+[heartbeat 04:40:47] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed3", "epoch": 90, "train_rel_l2": 0.023244971234817058, "val_rel_l2": 0.02932
+[heartbeat 04:41:47] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed3", "epoch": 95, "train_rel_l2": 0.021881610475247726, "val_rel_l2": 0.02803
+[heartbeat 04:42:47] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed4", "epoch": 115, "train_rel_l2": 0.01767573630786501, "val_rel_l2": 0.02967
+[heartbeat 04:43:47] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed4", "epoch": 35, "train_rel_l2": 0.06515063246479258, "val_rel_l2": 0.07186
+[heartbeat 04:44:48] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "fno_bc_n1024_lr0.001_seed3", "epoch": 115, "train_rel_l2": 0.018968989490531385, "val_rel_l2": 0.0255
+[heartbeat 04:45:48] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed4", "epoch": 45, "train_rel_l2": 0.04751864378340542, "val_rel_l2":
+[heartbeat 04:46:48] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed4", "epoch": 50, "train_rel_l2": 0.047381187323480844, "val_rel_l2"
+[heartbeat 04:47:48] 15 python jobs running, 58/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed2.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed4", "epoch": 60, "train_rel_l2": 0.034624441468622535, "val_rel_l2": 0.0448
+[heartbeat 04:48:48] 15 python jobs running, 59/65 done; newest result: results/fno_bc_n1024_lr0.001_seed4.json; last log line: [done] fno_bc_n1024_lr0.001_seed4.json: test rel L2 2.8621e-02 (1129s)
+[done ] fno_bc_n1024_lr0.001_seed4
+[heartbeat 04:49:48] 13 python jobs running, 59/65 done; newest result: results/fno_bc_n1024_lr0.001_seed4.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed3", "epoch": 140, "train_rel_l2": 0.02109775977442041, "val_rel_l2": 0.0299
+[done ] fno_bc_n1024_lr0.001_seed3
+[heartbeat 04:50:48] 11 python jobs running, 60/65 done; newest result: results/fno_bc_n1024_lr0.001_seed3.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed3", "epoch": 145, "train_rel_l2": 0.02060473512392491, "val_rel_l2"
+[done ] sano_f8_n1024_lr0.001_seed2
+[done ] sano_f8_n1024_lr0.001_seed3
+[done ] sano_f8_no_warp_n1024_lr0.001_seed3
+[heartbeat 04:51:48] 5 python jobs running, 63/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed3.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed4", "epoch": 90, "train_rel_l2": 0.026653711014660075, "val_rel_l2"
+[heartbeat 04:52:48] 5 python jobs running, 63/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed3.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed4", "epoch": 105, "train_rel_l2": 0.023678821919020265, "val_rel_l2
+[heartbeat 04:53:48] 5 python jobs running, 63/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed3.json; last log line: {"job": "sano_f8_no_warp_n1024_lr0.001_seed4", "epoch": 120, "train_rel_l2": 0.022166614275192842, "val_rel_l2
+[heartbeat 04:54:49] 5 python jobs running, 63/65 done; newest result: results/sano_f8_no_warp_n1024_lr0.001_seed3.json; last log line: {"job": "sano_f8_n1024_lr0.001_seed4", "epoch": 145, "train_rel_l2": 0.02055360609665513, "val_rel_l2": 0.0288
+[done ] sano_f8_n1024_lr0.001_seed4
+[done ] sano_f8_no_warp_n1024_lr0.001_seed4
+[04:55:16] all jobs finished; FAIL count: 0
+# E4 summary (high-contrast Darcy 33x33; test = mean rel L2 over 64 inputs, final epoch)
+
+seeds [0, 1, 2, 3, 4]; missing jobs: 0
+
+| model | n_train | lr | params | test mean ± std | val | val change ep120-150 | train s | infer ms |
+|---|---|---|---|---|---|---|---|---|
+| fno_bc | 128 | 0.001 | 440560 | 9.244e-02 ± 1.11e-02 | 9.432e-02 | 0.1% | 173 | 0.05 |
+| sano_f8 | 128 | 0.001 | 427381 | 7.517e-02 ± 6.84e-03 | 7.891e-02 | 0.3% | 182 | 0.11 |
+| sano_f8_no_warp | 128 | 0.001 | 427381 | 7.711e-02 ± 7.52e-03 | 8.099e-02 | 0.1% | 181 | 0.14 |
+| fno_bc | 512 | 0.0005 | 440560 | 4.747e-02 ± 5.41e-03 | 4.762e-02 | 1.7% | 944 | 0.04 |
+| sano_f8_no_warp | 512 | 0.0005 | 427381 | 4.429e-02 ± 2.84e-03 | 4.417e-02 | 1.2% | 950 | 0.14 |
+| fno_bc | 512 | 0.001 | 440560 | 4.049e-02 ± 2.63e-03 | 4.064e-02 | 0.8% | 744 | 0.06 |
+| sano_f8 | 512 | 0.001 | 427381 | 3.899e-02 ± 2.33e-03 | 3.912e-02 | 0.9% | 751 | 0.10 |
+| sano_f8_no_warp | 512 | 0.001 | 427381 | 4.004e-02 ± 2.86e-03 | 3.991e-02 | 1.1% | 754 | 0.08 |
+| fno_bc | 512 | 0.002 | 440560 | 3.996e-02 ± 1.27e-03 | 4.023e-02 | 0.3% | 949 | 0.09 |
+| sano_f8_no_warp | 512 | 0.002 | 427381 | 3.985e-02 ± 9.36e-04 | 4.090e-02 | 0.6% | 946 | 0.10 |
+| fno_bc | 1024 | 0.001 | 440560 | 2.739e-02 ± 1.28e-03 | 2.693e-02 | 1.9% | 1252 | 0.03 |
+| sano_f8 | 1024 | 0.001 | 427381 | 2.858e-02 ± 1.89e-03 | 2.836e-02 | 2.0% | 1236 | 0.09 |
+| sano_f8_no_warp | 1024 | 0.001 | 427381 | 2.937e-02 ± 1.50e-03 | 2.886e-02 | 1.8% | 1255 | 0.13 |
+
+## Verdicts (pre-registered; primary = H1_n512)
+
+- H1_n512: B vs A rel improvement 1.10%, gap 0.12x paired std, B better on 3/5 seeds -> INCONCLUSIVE
+- H1_n128: B vs A rel improvement 16.58%, gap 2.09x paired std, B better on 5/5 seeds -> CONFIRMED
+- H1_n1024: B vs A rel improvement -7.24%, gap -0.86x paired std, B better on 1/5 seeds -> REFUTED (no improvement)
+- H2_n128: B vs A rel improvement 2.52%, gap 1.48x paired std, B better on 5/5 seeds -> INCONCLUSIVE
+- H2_n512: B vs A rel improvement 2.61%, gap 1.01x paired std, B better on 4/5 seeds -> INCONCLUSIVE
+- H2_n1024: B vs A rel improvement 2.71%, gap 0.83x paired std, B better on 4/5 seeds -> INCONCLUSIVE
+- H1_n512_tuned: B vs A rel improvement -0.20%, gap -0.02x paired std, B better on 3/5 seeds -> REFUTED (no improvement), chosen lr {'fno_bc': 0.002, 'sano_f8_no_warp': 0.001}
+
+Warp diagnostics (sano_f8): n128: disp std 1.17e-02, warp-off +24%; n512: disp std 1.50e-02, warp-off +53%; n1024: disp std 1.66e-02, warp-off +58%

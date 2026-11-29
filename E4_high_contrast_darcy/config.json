@@ -1,0 +1,70 @@
+{
+  "_comment": "E4 of sano_project (server run, H200): does the adaptive low-rank correction beat a parameter-matched FNO on HIGH-CONTRAST piecewise Darcy, where E3a showed the fixed spectral basis is 2.7x weaker than on smooth Darcy? E2's setup (models, training) on E3a's data law, with a training-size curve and a small lr check. Every setting lives here; *_smoke blocks override when SANO_SMOKE=1. Frozen after the first full run: copy the folder to change anything.",
+  "data": {
+    "problem": "darcy_piecewise",
+    "pde": "-div(a grad u) = 1 on (0,1)^2, u = 0 on the boundary",
+    "solver": "sano/data.py::solve_darcy (five-point FD, harmonic face means), unchanged",
+    "coefficient": "common.py::piecewise_coefficient, identical to E3a/E3c: thresholded Gaussian random field (sigma = max(0.5, n/32*roughness) cells), a = 12 where z >= 0, else 3",
+    "n": 33, "roughness": 2.5, "a_hi": 12.0, "a_lo": 3.0,
+    "n_train": 1024, "n_val": 128, "n_test": 64,
+    "data_seed_train": 1001, "data_seed_val": 2002, "data_seed_test": 3003,
+    "_split_comment": "Train generated once with 1024 samples (seed 1001); each arm uses its first n_train samples (nested; the first 128 are E3a/E3c's training set). Val: 128 samples (seed 2002; its first 32 are E3a's val), used only for logging and for the lr check. Test: E3a/E3c's 64 samples (seed 3003). The cache is pre-generated and shipped in data_cache/.",
+    "cache_dir": "data_cache"
+  },
+  "data_smoke": {"n": 17, "n_train": 16, "n_val": 4, "n_test": 4, "cache_dir": "data_cache_smoke"},
+  "models": {
+    "_comment": "Identical to E2/E1d. sano_f8_no_warp: FullSANO (spectral branch + low-rank adaptive integral correction, rank 12) with the warp switched off; sano_f8: the same with the learned certified F8 warp (kappa 0.85). Both 427,381 params. fno_bc width 27: 440,560 params (+3.1%, in the baseline's favour).",
+    "list": ["fno_bc", "sano_f8_no_warp", "sano_f8"],
+    "width": {"fno_bc": 27, "sano_f8_no_warp": 24, "sano_f8": 24},
+    "modes": 10, "layers": 3, "rank": 12,
+    "kappa": 0.85, "warp_scale": 0.04,
+    "enc_pool": 4, "enc_hidden": 64
+  },
+  "training": {
+    "seeds": [0, 1, 2, 3, 4],
+    "epochs": 150, "batch": 16,
+    "optimizer": "AdamW", "weight_decay": 0.01,
+    "scheduler": "cosine annealing over all epochs to 0 (per-epoch step)",
+    "loss": "mean relative L2 over the batch",
+    "selection": "none within a run: fixed epoch budget, final-epoch model evaluated once on test",
+    "log_every_epochs": 5
+  },
+  "training_smoke": {"seeds": [0], "epochs": 1, "batch": 4, "log_every_epochs": 1},
+  "arms": [
+    {"name": "n128",      "n_train": 128,  "lrs": [0.001],          "models": ["fno_bc", "sano_f8_no_warp", "sano_f8"]},
+    {"name": "n512",      "n_train": 512,  "lrs": [0.001],          "models": ["fno_bc", "sano_f8_no_warp", "sano_f8"]},
+    {"name": "n512_lr",   "n_train": 512,  "lrs": [0.0005, 0.002],  "models": ["fno_bc", "sano_f8_no_warp"]},
+    {"name": "n1024",     "n_train": 1024, "lrs": [0.001],          "models": ["fno_bc", "sano_f8_no_warp", "sano_f8"]}
+  ],
+  "_arms_comment": "65 jobs = 15 + 15 + 20 + 15, 5 seeds each. Result file: results/<model>_n<n_train>_lr<lr>_seed<s>.json.",
+  "arms_smoke": [
+    {"name": "n8",  "n_train": 8,  "lrs": [0.001], "models": ["fno_bc", "sano_f8_no_warp", "sano_f8"]},
+    {"name": "n16", "n_train": 16, "lrs": [0.002], "models": ["fno_bc", "sano_f8_no_warp"]}
+  ],
+  "results_dir": "results",
+  "results_dir_smoke": "results_smoke",
+  "criteria_smoke": {
+    "_comment": "Smoke only: points the verdict code at the tiny smoke arms so every code path runs.",
+    "primary": {"name": "H1_n8", "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 8, "lr": 0.001},
+    "secondary": [{"name": "H2_n8", "A": "sano_f8_no_warp", "B": "sano_f8", "n_train": 8, "lr": 0.001}],
+    "tuned_check": {"name": "H1_tuned_smoke", "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 16, "lrs": [0.002]}
+  },
+  "criteria": {
+    "_comment": "Pre-registered 2026-11-20, before any full run. Rule for 'B beats A' unchanged from E1-E2: (mean_A - mean_B)/mean_A >= 0.05 AND mean_A - mean_B >= 2 x std over seeds of the paired difference (paired by seed); REFUTED if mean_B >= mean_A; otherwise INCONCLUSIVE. Test error = mean relative L2 over the 64 test inputs of the final-epoch model.",
+    "H_gain_min_rel_improvement": 0.05,
+    "H_gain_min_gap_in_diff_std": 2.0,
+    "primary": {"name": "H1_n512", "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 512, "lr": 0.001,
+                "_why": "Directly comparable with E2 (same models, training and n_train; only the coefficient law differs). E2 refuted H1 on smooth Darcy."},
+    "secondary": [
+      {"name": "H1_n128",  "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 128,  "lr": 0.001},
+      {"name": "H1_n1024", "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 1024, "lr": 0.001},
+      {"name": "H2_n128",  "A": "sano_f8_no_warp", "B": "sano_f8", "n_train": 128,  "lr": 0.001},
+      {"name": "H2_n512",  "A": "sano_f8_no_warp", "B": "sano_f8", "n_train": 512,  "lr": 0.001},
+      {"name": "H2_n1024", "A": "sano_f8_no_warp", "B": "sano_f8", "n_train": 1024, "lr": 0.001}
+    ],
+    "tuned_check": {"name": "H1_n512_tuned", "A": "fno_bc", "B": "sano_f8_no_warp", "n_train": 512, "lrs": [0.0005, 0.001, 0.002],
+                    "rule": "for each model, pick the lr with the lowest mean (over seeds) final VALIDATION error; then apply the same rule to the test errors at the chosen lrs. Guards against the primary verdict being an artifact of one shared, untuned lr."},
+    "reading": "Primary CONFIRMED and tuned check not REFUTED: the correction helps where the fixed spectral basis is weak (reportable for high-contrast Darcy 33x33). Primary REFUTED: SANO's correction does not help even here. Data trend (n128 -> n1024) reported to see whether any gain shrinks with data, as on smooth Darcy (E1d -> E2).",
+    "convergence_check": "reported, not a criterion: relative change of mean val error between epoch 120 and 150"
+  }
+}

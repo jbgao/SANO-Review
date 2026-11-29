@@ -1,0 +1,98 @@
+{
+  "_comment": "E2 of sano_project: pre-registered CONFIRMATION run of E1d (learned certified p = 8 warp, F8) with 4x more training data (512 instead of 128). Everything else identical to E1d. Every setting lives here; *_smoke blocks override when SANO_SMOKE=1. Frozen after the first full run: copy the folder to change anything.",
+  "data": {
+    "problem": "darcy",
+    "pde": "-div(a grad u) = 1 on (0,1)^2, u = 0 on the boundary",
+    "solver": "sano/data.py::solve_darcy, conservative five-point finite differences with harmonic-mean face coefficients, scipy spsolve, on the n x n node grid",
+    "coefficient": "sano/data.py::coefficient: Gaussian-filtered white noise (sigma = max(0.5, n/32*roughness) grid cells, reflect), standardised, a = exp(clip(log(contrast)*z/2, +-log(contrast)))",
+    "n": 33,
+    "roughness": 2.5,
+    "contrast": 2.0,
+    "n_train": 512,
+    "n_val": 32,
+    "n_test": 64,
+    "data_seed_train": 1001,
+    "data_seed_val": 2002,
+    "data_seed_test": 3003,
+    "_split_comment": "Train: data seed 1001 with 512 samples; the generator draws sequentially, so its first 128 samples are exactly E1d's training set (nested). Val (32, seed 2002) and test (64, seed 3003) identical to E1/E1b/E1c/E1d.",
+    "cache_dir": "data_cache"
+  },
+  "data_smoke": {
+    "n": 17,
+    "n_train": 8,
+    "n_val": 4,
+    "n_test": 4,
+    "cache_dir": "data_cache_smoke"
+  },
+  "models": {
+    "_comment": "sano_f8 / sano_f8_no_warp: FullSANO with F8AdaptiveLayer (e1d_models.py): encoder AdaptiveAvgPool(4x4) of v_l -> Linear(width*16, 64) -> GELU -> Linear(64, 8), last layer initialised near zero (identity warp); warp d = sum_k eta_k b q_k e_{c_k} certified by sum_k |eta_k| L_k <= kappa = 0.85 (same family and kappa as E1c's F8). Both 427,381 params (no_warp: encoders get no gradient). fno_bc width 27 = 440,560 params (+3.1%, in the baseline's favour). Counted 2026-11-20.",
+    "list": [
+      "fno_bc",
+      "sano_f8_no_warp",
+      "sano_f8"
+    ],
+    "width": {
+      "fno_bc": 27,
+      "sano_f8_no_warp": 24,
+      "sano_f8": 24
+    },
+    "modes": 10,
+    "layers": 3,
+    "rank": 12,
+    "kappa": 0.85,
+    "warp_scale": 0.04,
+    "enc_pool": 4,
+    "enc_hidden": 64
+  },
+  "training": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "scheduler": "cosine annealing over all epochs to 0 (per-epoch step)",
+    "loss": "mean relative L2 over the batch",
+    "selection": "none: fixed epoch budget, final-epoch model evaluated once on test; validation logged only",
+    "log_every_epochs": 5
+  },
+  "training_smoke": {
+    "seeds": [
+      0
+    ],
+    "epochs": 1,
+    "batch": 4,
+    "log_every_epochs": 1
+  },
+  "results_dir": "results",
+  "results_dir_smoke": "results_smoke",
+  "criteria": {
+    "_comment": "Pre-registered 2026-11-20, before any full run. CONFIRMATION run: primary hypothesis H2 (sano_f8 beats sano_f8_no_warp), secondary H1 (sano_f8_no_warp beats fno_bc). Same rules and thresholds as E1/E1b/E1d, unchanged after seeing E1d. W1/W2 as in E1d. Wording in the note 2026-11-20-e2-confirm-n512.md.",
+    "warp_model": "sano_f8",
+    "W1_warp_varies_confirm_min_disp_std": 0.002,
+    "W1_warp_inert_refute_max_disp_std": 0.0004,
+    "W2_warp_used_confirm_min_rel_change": 0.02,
+    "W2_warp_unused_refute_max_rel_change": 0.005,
+    "H_gain_min_rel_improvement": 0.05,
+    "H_gain_min_gap_in_diff_std": 2.0,
+    "pairs": {
+      "H1_correction_beats_fno_bc": [
+        "fno_bc",
+        "sano_f8_no_warp"
+      ],
+      "H2_warp_beats_no_warp": [
+        "sano_f8_no_warp",
+        "sano_f8"
+      ]
+    },
+    "_H_comment": "B beats A when (mean_A - mean_B)/mean_A >= 0.05 AND mean_A - mean_B >= 2 * std over seeds of the paired difference. Refuted when mean_B >= mean_A. Otherwise inconclusive. Context (not a criterion): E1c's oracle bound for F8 is a 1.31-1.38x lower rank-r residual error; the network error also contains spectral-branch and optimisation error, so a much smaller H2 effect is still compatible with E1c.",
+    "convergence_check": "reported, not a criterion: relative change of mean val error between epoch 120 and 150",
+    "primary": "H2_warp_beats_no_warp"
+  }
+}

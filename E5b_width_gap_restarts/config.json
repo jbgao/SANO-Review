@@ -1,0 +1,50 @@
+{
+  "_comment": "E5b of sano_project: is E5's failure of the rank-1 adaptive term (6/15 runs stuck with the warp parameter saturated at its tanh bound) purely an optimisation problem? Same family, same data seeds, same models and training as E5 (2026-11-21-e5-transport-width), but every (model, eps, seed) is trained from K independent restarts and the restart with the lowest final TRAINING loss is kept (test data never used for selection); the same protocol for every model. Every setting lives here; *_smoke blocks override when SANO_SMOKE=1. Frozen after the first full run: copy the folder to change anything.",
+  "results_dir": "results",
+  "results_dir_smoke": "results_smoke",
+  "data": {
+    "_comment": "Identical to E5: cell-centred grid of N points; s ~ U[-s_max, s_max] drawn once per split with fixed seeds; output bump of half-width eps centred at 0.5 - s, input Gaussian of width a_width at the same centre.",
+    "N": 512,
+    "eps_list": [0.04, 0.02, 0.01],
+    "s_max": 0.12,
+    "a_width": 0.08,
+    "n_train": 1024,
+    "n_test": 256,
+    "seed_train": 5001,
+    "seed_test": 5003
+  },
+  "data_smoke": {"N": 64, "eps_list": [0.04], "n_train": 32, "n_test": 16},
+  "warp": {
+    "_comment": "Identical to E5: Psi_eta(x) = x + eta*chi(x), |eta| <= kappa / max|chi'| via eta = eta_max * tanh(.).",
+    "kappa": 0.85, "r_lo": 0.02, "c_lo": 0.33, "c_hi": 0.67, "r_hi": 0.98
+  },
+  "models": {
+    "_comment": "Identical architectures to E5. Arms: pca_net r in {16, 32}, deeponet r = 16 (its best rank in E5 at every eps), sano_r1, fno_coord.",
+    "arms": [["pca_net", 16], ["pca_net", 32], ["deeponet", 16], ["sano_r1", 0], ["fno_coord", 0]],
+    "mlp_hidden": 256,
+    "trunk_hidden": 128,
+    "mode_grid": 1024,
+    "fno_width": 32,
+    "fno_modes": 16,
+    "fno_layers": 4,
+    "fno_pad": 64
+  },
+  "models_smoke": {"arms": [["pca_net", 4], ["deeponet", 4], ["sano_r1", 0], ["fno_coord", 0]], "mlp_hidden": 16, "trunk_hidden": 16, "mode_grid": 64, "fno_width": 8, "fno_modes": 4, "fno_layers": 2, "fno_pad": 8},
+  "training": {
+    "_comment": "As E5: Adam, cosine to 0, mean relative L2 loss, 1500 epochs, batch 64, lr 1e-3. Seeds 0-4 are the replicate seeds; each has K restarts with torch seed 10000 + 100*seed + restart (disjoint from E5's seeds). After training, the final training loss is evaluated once on the full training set in eval mode; that number, never test error, selects the restart.",
+    "epochs": 1500, "batch": 64, "lr": 0.001, "seeds": [0, 1, 2, 3, 4], "restarts": 5
+  },
+  "training_smoke": {"epochs": 2, "batch": 16, "seeds": [0], "restarts": 2},
+  "criteria": {
+    "_comment": "Pre-registered 2026-11-21, before any E5b run (E5 results were known; the restart protocol and K = 5 were chosen from E5's observed failure rate of 6/15, so that P(all K restarts fail) is about 0.01 if failures are independent). Error of a (model, eps, seed) cell = test mean relative L2 of its selected restart. B vs A over the 5 replicate seeds, paired by seed index. BEAT rule identical to E5: B beats A if (mean_A - mean_B)/mean_A >= H_min_rel_improvement AND mean_A - mean_B >= H_min_gap_in_diff_std x sd(paired differences); REFUTED if mean_B >= mean_A; otherwise INCONCLUSIVE. Best linear decoder = the arm among pca_net and deeponet with the lowest mean (selected) error at that eps, chosen on test means (favours the baseline).",
+    "H_A_primary": "sano_r1 (best of K by training loss) beats the best linear decoder (r <= 32, same protocol) at eps = 0.01.",
+    "H_A_secondary": "the same at eps = 0.02 and eps = 0.04.",
+    "S_selection_check": "Selection works if, at every eps, the selected sano_r1 restart has test error < 0.05 in at least 4 of 5 seeds (descriptive check of the protocol, reported with the verdicts; not a hypothesis about the theory).",
+    "exploratory": "per-run failure rate of sano_r1 (restarts with final training loss > 0.5) compared with E5's 6/15; whether training loss separates failed from successful restarts (as in E5); fno_coord vs selected sano_r1; eta vs s. Descriptive only.",
+    "H_min_rel_improvement": 0.5,
+    "H_min_gap_in_diff_std": 2.0,
+    "S_max_test_error": 0.05,
+    "S_min_seeds": 4,
+    "failure_train_loss": 0.5
+  }
+}

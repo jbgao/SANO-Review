@@ -1,0 +1,104 @@
+[data] building cache
+[data] generating darcy_n33_train_seed1001_count512.npz
+[data] darcy_n33_train_seed1001_count512.npz done in 5.4s
+[data] generating darcy_n33_val_seed2002_count32.npz
+[data] darcy_n33_val_seed2002_count32.npz done in 0.3s
+[data] generating darcy_n33_test_seed3003_count64.npz
+[data] darcy_n33_test_seed3003_count64.npz done in 0.7s
+[start] fno_bc_seed0
+[start] sano_f8_no_warp_seed0
+[heartbeat 09:51:30] 0 python processes running; newest result: none; last log line: [heartbeat 09:51:28] e1d_run.py alive, elapsed 60s, now: sano_f8_no_warp seed 0 epoch 24/150
+[heartbeat 09:52:38] 0 python processes running; newest result: none; last log line: {"model": "sano_f8_no_warp", "seed": 0, "epoch": 40, "train_rel_l2": 0.01250266091665253, "val_rel_l2": 0.0136
+[heartbeat 09:53:48] 0 python processes running; newest result: none; last log line: {"model": "fno_bc", "seed": 0, "epoch": 145, "train_rel_l2": 0.005484061694005504, "val_rel_l2": 0.00847478304
+[done ] fno_bc_seed0
+[start] sano_f8_seed0
+[heartbeat 09:54:58] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: {"model": "sano_f8_no_warp", "seed": 0, "epoch": 75, "train_rel_l2": 0.008680078462930396, "val_rel_l2": 0.011
+[heartbeat 09:56:14] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: {"model": "sano_f8_no_warp", "seed": 0, "epoch": 85, "train_rel_l2": 0.007678461639443412, "val_rel_l2": 0.010
+[heartbeat 09:57:33] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: [heartbeat 09:57:28] e1d_run.py alive, elapsed 420s, now: sano_f8_no_warp seed 0 epoch 102/150
+[heartbeat 09:58:47] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: {"model": "sano_f8_no_warp", "seed": 0, "epoch": 115, "train_rel_l2": 0.006492682456155308, "val_rel_l2": 0.01
+[heartbeat 10:00:13] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: [heartbeat 10:00:13] e1d_run.py alive, elapsed 360s, now: sano_f8 seed 0 epoch 66/150
+[heartbeat 10:01:28] 0 python processes running; newest result: results/fno_bc_seed0.json; last log line: [heartbeat 10:01:28] e1d_run.py alive, elapsed 660s, now: sano_f8_no_warp seed 0 epoch 148/150
+[done ] sano_f8_no_warp_seed0
+[start] fno_bc_seed1
+[heartbeat 10:02:43] 0 python processes running; newest result: results/sano_f8_no_warp_seed0.json; last log line: {"model": "sano_f8", "seed": 0, "epoch": 90, "train_rel_l2": 0.007499182640458457, "val_rel_l2": 0.00945583172
+[heartbeat 10:04:08] 0 python processes running; newest result: results/sano_f8_no_warp_seed0.json; last log line: [heartbeat 10:04:09] e1d_run.py alive, elapsed 120s, now: fno_bc seed 1 epoch 35/150
+[heartbeat 10:05:50] 0 python processes running; newest result: results/sano_f8_no_warp_seed0.json; last log line: {"model": "fno_bc", "seed": 1, "epoch": 80, "train_rel_l2": 0.010302848764695227, "val_rel_l2": 0.013447319157
+[heartbeat 10:07:05] 0 python processes running; newest result: results/sano_f8_no_warp_seed0.json; last log line: {"model": "fno_bc", "seed": 1, "epoch": 110, "train_rel_l2": 0.008119704987620935, "val_rel_l2": 0.01065728720
+[done ] sano_f8_seed0
+[start] sano_f8_no_warp_seed1
+[heartbeat 10:08:19] 0 python processes running; newest result: results/sano_f8_no_warp_seed0.json; last log line: [done] sano_f8_seed0.json: test rel L2 7.8986e-03 (831s)
+[done ] fno_bc_seed1
+[start] sano_f8_seed1
+[heartbeat 10:09:26] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8", "seed": 1, "epoch": 15, "train_rel_l2": 0.029278857575263828, "val_rel_l2": 0.03094428591
+[heartbeat 10:10:33] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8", "seed": 1, "epoch": 40, "train_rel_l2": 0.0186538492271211, "val_rel_l2": 0.0205204207450
+[heartbeat 10:11:41] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: [heartbeat 10:11:33] e1d_run.py alive, elapsed 180s, now: sano_f8_no_warp seed 1 epoch 61/150
+[heartbeat 10:12:58] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8", "seed": 1, "epoch": 75, "train_rel_l2": 0.012192046851851046, "val_rel_l2": 0.01403829269
+[heartbeat 10:14:25] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8_no_warp", "seed": 1, "epoch": 95, "train_rel_l2": 0.009507742943242192, "val_rel_l2": 0.012
+[heartbeat 10:15:47] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8_no_warp", "seed": 1, "epoch": 110, "train_rel_l2": 0.008953748125350103, "val_rel_l2": 0.01
+[heartbeat 10:17:07] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8_no_warp", "seed": 1, "epoch": 125, "train_rel_l2": 0.008325246410095133, "val_rel_l2": 0.01
+[heartbeat 10:18:31] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: {"model": "sano_f8", "seed": 1, "epoch": 135, "train_rel_l2": 0.007837876270059496, "val_rel_l2": 0.0112906824
+[heartbeat 10:19:58] 0 python processes running; newest result: results/fno_bc_seed1.json; last log line: [heartbeat 10:19:51] e1d_run.py alive, elapsed 660s, now: sano_f8 seed 1 epoch 147/150
+[done ] sano_f8_no_warp_seed1
+[start] fno_bc_seed2
+[done ] sano_f8_seed1
+[start] sano_f8_no_warp_seed2
+[heartbeat 10:21:11] 0 python processes running; newest result: results/sano_f8_seed1.json; last log line: {"model": "fno_bc", "seed": 2, "epoch": 45, "train_rel_l2": 0.011792504112236202, "val_rel_l2": 0.016302131116
+[heartbeat 10:22:23] 0 python processes running; newest result: results/sano_f8_seed1.json; last log line: [heartbeat 10:22:21] e1d_run.py alive, elapsed 120s, now: fno_bc seed 2 epoch 96/150
+[heartbeat 10:23:33] 0 python processes running; newest result: results/sano_f8_seed1.json; last log line: {"model": "fno_bc", "seed": 2, "epoch": 135, "train_rel_l2": 0.00613709309254773, "val_rel_l2": 0.009852381423
+[done ] fno_bc_seed2
+[start] sano_f8_seed2
+[heartbeat 10:24:48] 0 python processes running; newest result: results/fno_bc_seed2.json; last log line: {"model": "sano_f8_no_warp", "seed": 2, "epoch": 70, "train_rel_l2": 0.009476634091697633, "val_rel_l2": 0.011
+[heartbeat 10:26:14] 0 python processes running; newest result: results/fno_bc_seed2.json; last log line: {"model": "sano_f8_no_warp", "seed": 2, "epoch": 85, "train_rel_l2": 0.008473588473862037, "val_rel_l2": 0.010
+[heartbeat 10:27:36] 0 python processes running; newest result: results/fno_bc_seed2.json; last log line: {"model": "sano_f8", "seed": 2, "epoch": 35, "train_rel_l2": 0.014151862647850066, "val_rel_l2": 0.01444239355
+[heartbeat 10:29:00] 0 python processes running; newest result: results/fno_bc_seed2.json; last log line: {"model": "sano_f8_no_warp", "seed": 2, "epoch": 125, "train_rel_l2": 0.006973110619583167, "val_rel_l2": 0.00
+[heartbeat 10:30:17] 0 python processes running; newest result: results/fno_bc_seed2.json; last log line: {"model": "sano_f8", "seed": 2, "epoch": 75, "train_rel_l2": 0.008382970292586833, "val_rel_l2": 0.01034959405
+[done ] sano_f8_no_warp_seed2
+[start] fno_bc_seed3
+[heartbeat 10:31:22] 0 python processes running; newest result: results/sano_f8_no_warp_seed2.json; last log line: [start] fno_bc seed 3: 440560 params, device cuda
+[heartbeat 10:32:28] 0 python processes running; newest result: results/sano_f8_no_warp_seed2.json; last log line: {"model": "fno_bc", "seed": 3, "epoch": 60, "train_rel_l2": 0.00983411556808278, "val_rel_l2": 0.0131766283884
+[heartbeat 10:33:35] 0 python processes running; newest result: results/sano_f8_no_warp_seed2.json; last log line: {"model": "fno_bc", "seed": 3, "epoch": 100, "train_rel_l2": 0.007101610011886805, "val_rel_l2": 0.00997874327
+[done ] sano_f8_seed2
+[start] sano_f8_no_warp_seed3
+[heartbeat 10:34:44] 0 python processes running; newest result: results/sano_f8_seed2.json; last log line: {"model": "fno_bc", "seed": 3, "epoch": 145, "train_rel_l2": 0.006065954104997218, "val_rel_l2": 0.00920508056
+[done ] fno_bc_seed3
+[start] sano_f8_seed3
+[heartbeat 10:35:51] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8_no_warp", "seed": 3, "epoch": 20, "train_rel_l2": 0.02691709337523207, "val_rel_l2": 0.0272
+[heartbeat 10:37:01] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8_no_warp", "seed": 3, "epoch": 40, "train_rel_l2": 0.017486151977209374, "val_rel_l2": 0.020
+[heartbeat 10:38:15] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8_no_warp", "seed": 3, "epoch": 60, "train_rel_l2": 0.015496983018238097, "val_rel_l2": 0.017
+[heartbeat 10:39:29] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8_no_warp", "seed": 3, "epoch": 80, "train_rel_l2": 0.012404748238623142, "val_rel_l2": 0.015
+[heartbeat 10:40:40] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8", "seed": 3, "epoch": 95, "train_rel_l2": 0.010053337580757216, "val_rel_l2": 0.01315219048
+[heartbeat 10:41:50] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: {"model": "sano_f8_no_warp", "seed": 3, "epoch": 115, "train_rel_l2": 0.009706848388304934, "val_rel_l2": 0.01
+[heartbeat 10:42:59] 0 python processes running; newest result: results/fno_bc_seed3.json; last log line: [heartbeat 10:42:53] e1d_run.py alive, elapsed 480s, now: sano_f8_no_warp seed 3 epoch 131/150
+[done ] sano_f8_no_warp_seed3
+[start] fno_bc_seed4
+[done ] sano_f8_seed3
+[start] sano_f8_no_warp_seed4
+[heartbeat 10:44:06] 0 python processes running; newest result: results/sano_f8_seed3.json; last log line: [start] sano_f8_no_warp seed 4: 427381 params, device cuda
+[heartbeat 10:45:12] 0 python processes running; newest result: results/sano_f8_seed3.json; last log line: {"model": "fno_bc", "seed": 4, "epoch": 60, "train_rel_l2": 0.012443796498700976, "val_rel_l2": 0.014609096571
+[heartbeat 10:46:19] 0 python processes running; newest result: results/sano_f8_seed3.json; last log line: {"model": "fno_bc", "seed": 4, "epoch": 110, "train_rel_l2": 0.00756857953092549, "val_rel_l2": 0.010270139202
+[done ] fno_bc_seed4
+[start] sano_f8_seed4
+[heartbeat 10:47:25] 0 python processes running; newest result: results/fno_bc_seed4.json; last log line: {"model": "sano_f8_no_warp", "seed": 4, "epoch": 60, "train_rel_l2": 0.012004484393401071, "val_rel_l2": 0.016
+[heartbeat 10:48:40] 0 python processes running; newest result: results/fno_bc_seed4.json; last log line: {"model": "sano_f8", "seed": 4, "epoch": 15, "train_rel_l2": 0.031048170756548643, "val_rel_l2": 0.03191187977
+[heartbeat 10:49:49] 0 python processes running; newest result: results/fno_bc_seed4.json; last log line: {"model": "sano_f8", "seed": 4, "epoch": 35, "train_rel_l2": 0.02097684843465686, "val_rel_l2": 0.019458971917
+[heartbeat 10:50:57] 0 python processes running; newest result: results/fno_bc_seed4.json; last log line: {"model": "sano_f8", "seed": 4, "epoch": 50, "train_rel_l2": 0.01674316861317493, "val_rel_l2": 0.017771383747
+[heartbeat 10:52:08] 0 python processes running; newest result: results/fno_bc_seed4.json; last log line: [heartbeat 10:52:00] e1d_run.py alive, elapsed 480s, now: sano_f8_no_warp seed 4 epoch 137/150
+[done ] sano_f8_no_warp_seed4
+[heartbeat 10:53:14] 0 python processes running; newest result: results/sano_f8_no_warp_seed4.json; last log line: {"model": "sano_f8", "seed": 4, "epoch": 85, "train_rel_l2": 0.008452400725218467, "val_rel_l2": 0.01107676886
+[heartbeat 10:54:17] 0 python processes running; newest result: results/sano_f8_no_warp_seed4.json; last log line: {"model": "sano_f8", "seed": 4, "epoch": 140, "train_rel_l2": 0.006785168909118511, "val_rel_l2": 0.0096959145
+[done ] sano_f8_seed4
+# E2 summary
+
+seeds: [0, 1, 2, 3, 4]; missing: none
+
+| model | params | test rel L2 (mean ± std) | train s | infer ms/sample |
+|---|---|---|---|---|
+| fno_bc | 440560 | 8.908e-03 ± 7.048e-04 | 237 | 0.335 |
+| sano_f8_no_warp | 427381 | 9.824e-03 ± 1.142e-03 | 608 | 0.764 |
+| sano_f8 | 427381 | 9.562e-03 ± 1.324e-03 | 614 | 0.740 |
+
+- W1 warp varies: max centre-displacement std = 2.15e-02 -> CONFIRMED (warp varies)
+- W2 warp used: post-hoc warp-off relative change = 180.14% -> CONFIRMED (warp used)
+- H1 correction vs fno_bc: rel improvement -10.28% -> REFUTED (no improvement)
+- H2 warp vs no warp: rel improvement 2.67% -> INCONCLUSIVE
+- encoder input (spatial mean of a): std over test inputs = 4.852e-03

@@ -1,0 +1,82 @@
+{
+  "_comment": "E6 of sano_project: resolution consistency of trained SANO (test of Theorem 5.2, discretisation consistency). Pre-registered 2026-11-29 BEFORE any full run; frozen after the first full run (copy the folder to change anything). Every setting lives here; *_smoke blocks override when SANO_SMOKE=1.",
+  "data": {
+    "problem": "darcy, smooth coefficient",
+    "pde": "-div(a grad u) = 1 on (0,1)^2, u = 0 on the boundary",
+    "train": "the cached E2 splits (33x33, 512 train / 32 val / 64 test, data seeds 1001/2002/3003), copied into data_cache/. Models, protocol and seeds are those of E2, so the trained models are E2's.",
+    "n": 33,
+    "roughness": 2.5,
+    "contrast": 2.0,
+    "n_train": 512,
+    "n_val": 32,
+    "n_test": 64,
+    "data_seed_train": 1001,
+    "data_seed_val": 2002,
+    "data_seed_test": 3003,
+    "cache_dir": "data_cache",
+    "fine": {
+      "_comment": "Continuum test inputs: Gaussian-filtered white noise on the finest grid with the E2 correlation length in physical units (sigma = 2.5/32 * (n_fine-1) cells, reflect), standardised, a = exp(clip(log(2) z / 2, +-log 2)); coarser inputs are the nested node subsets a[::s, ::s], so every resolution samples the SAME function. These fields are Lipschitz (smooth), as Theorem 5.2 requires.",
+      "n_fine": 1025,
+      "resolutions": [33, 65, 129, 257, 513, 1025],
+      "n_test": 64,
+      "seed": 4004,
+      "truth_resolutions": [33, 65, 129]
+    }
+  },
+  "data_smoke": {
+    "n": 17,
+    "n_train": 8,
+    "n_val": 4,
+    "n_test": 4,
+    "cache_dir": "data_cache_smoke",
+    "fine": {
+      "n_fine": 129,
+      "resolutions": [17, 33, 65, 129],
+      "n_test": 4,
+      "seed": 4004,
+      "truth_resolutions": [17, 33]
+    }
+  },
+  "models": {
+    "_comment": "As E2: sano_f8 = FullSANO with the certified 8-parameter warp family (kappa=0.85), 427,381 parameters; fno_bc width 27, 440,560 parameters. Both receive the grid coordinates as input channels.",
+    "list": ["sano_f8", "fno_bc"],
+    "width": {"sano_f8": 24, "sano_f8_no_warp": 24, "fno_bc": 27},
+    "modes": 10,
+    "layers": 3,
+    "rank": 12,
+    "kappa": 0.85,
+    "warp_scale": 0.04,
+    "enc_pool": 4,
+    "enc_hidden": 64
+  },
+  "training": {
+    "seeds": [0, 1, 2, 3, 4],
+    "epochs": 150,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "scheduler": "cosine annealing over all epochs to 0 (per-epoch step)",
+    "loss": "mean relative L2 over the batch",
+    "selection": "none: fixed epoch budget, final-epoch model evaluated once",
+    "log_every_epochs": 5
+  },
+  "training_smoke": {
+    "seeds": [0],
+    "epochs": 1,
+    "batch": 4,
+    "log_every_epochs": 1
+  },
+  "results_dir": "results",
+  "results_dir_smoke": "results_smoke",
+  "criteria": {
+    "_comment": "Pre-registered 2026-11-29. Theorem 5.2 says sup_a ||u - u^h||_inf = O(h) for a discretised SANO with Lipschitz inputs. Test: for each trained model and each consecutive nested pair (n_k, n_{k+1} = 2 n_k - 1), d_k = mean over the 64 test inputs of ||u^{n_k} - u^{n_{k+1}} restricted to the nodes of n_k||_inf / ||u^{n_{k+1}}||_inf. If u^h = u + O(h^p) then d_k ~ h_k^p, h_k = 1/(n_k - 1). p is the least-squares slope of log d_k on log h_k over all five pairs (k = 0..4, n_k = 33..513). The theorem asserts p >= 1 (an upper bound; p > 1 is consistent).",
+    "primary_model": "sano_f8",
+    "H_confirm_min_slope_every_seed": 0.9,
+    "H_refute_max_slope_any_seed": 0.5,
+    "H_refute_also_if": "d_4 (513 vs 1025) is not smaller than d_0 (33 vs 65) on some seed (no convergence)",
+    "_H_comment": "CONFIRMED if p >= 0.9 on all 5 seeds of sano_f8. REFUTED if p < 0.5 on any seed or the no-convergence rule fires. Otherwise INCONCLUSIVE. The sup-norm metric is primary; the relative l2 analogue, the fno_bc comparison, and the error against finite-difference solutions at n in truth_resolutions are reported, not criteria.",
+    "primary": "H_first_order_consistency",
+    "caveat_to_state": "The theorem is for the midpoint rule on a cell-centred grid; the implementation uses node grids (linspace(0,1,n)), mean quadrature over nodes and FFT-based spectral convolution. The test is of the O(h) behaviour of the implemented model, not of the literal discretisation in the theorem. n=17 is not used because the spectral layer keeps min(modes, n//2) modes."
+  }
+}
